@@ -226,8 +226,6 @@ draw();setInterval(draw,30000);
 (function(){const ok=e=>e.target&&e.target.tagName=='INPUT';
 ['contextmenu','copy','cut','dragstart','selectstart'].forEach(t=>document.addEventListener(t,e=>{if(!ok(e))e.preventDefault()},true));
 const sh=on=>document.body.classList.toggle('shield',on);
-window.addEventListener('blur',()=>sh(true));window.addEventListener('focus',()=>sh(false));
-document.addEventListener('visibilitychange',()=>sh(document.hidden));
 document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase(),m=e.ctrlKey||e.metaKey;
 if(k=='printscreen'||k=='meta'&&false){sh(true);try{navigator.clipboard.writeText('')}catch(x){}setTimeout(()=>sh(false),1500);e.preventDefault();return}
 if(m&&['s','p','u','a','c','x'].includes(k)&&!ok(e)||k=='f12'||m&&e.shiftKey&&['i','j','c','s'].includes(k)){e.preventDefault();sh(true);setTimeout(()=>sh(false),800)}
